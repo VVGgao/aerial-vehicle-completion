@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aerial-vehicle-completion"
+version = "0.2.0"
+description = "Vehicle body completion and sensitivity of silhouette metrics to image registration"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+    "trimesh>=4.5",
+    "fast-simplification>=0.1.9",
+]
+
+[project.optional-dependencies]
+neural = ["torch>=2.2"]
+geometry = ["libigl>=2.5"]
+fusion = ["opencv-python-headless>=4.9"]
+dev = ["ruff>=0.9"]
+
+[project.scripts]
+vehicle-completion = "vehicle_completion.__main__:main"
+
+[tool.setuptools]
+packages = ["vehicle_completion"]
+
+[tool.setuptools.package-data]
+vehicle_completion = ["modelnet40.sha256"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 96

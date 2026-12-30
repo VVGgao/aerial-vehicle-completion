@@ -1,0 +1,2 @@
+# Default CPU environment for Python 3.12.
+-r requirements-cpu.txt
